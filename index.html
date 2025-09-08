@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wheel Randomizer</title>
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Wheel Randomizer</h1>
+    <p class="muted">Enter items (one per line or comma-separated), then spin the wheel.</p>
+  </header>
+
+  <main class="container grid">
+    <section class="panel">
+      <label for="items" class="label">Items</label>
+      <textarea id="items" rows="10" placeholder="Alice
+Bob
+Charlie"></textarea>
+
+      <div class="row">
+        <button id="btn-sample" class="btn ghost">Add sample</button>
+        <label class="switch">
+          <input type="checkbox" id="remove-winner" />
+          <span>Remove winner after spin</span>
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="btn-draw" class="btn">Draw Wheel</button>
+        <button id="btn-spin" class="btn primary" disabled>Spin</button>
+        <button id="btn-clear" class="btn danger ghost">Clear</button>
+      </div>
+
+      <p id="error" role="alert" class="error" hidden></p>
+    </section>
+
+    <section class="canvas-wrap">
+      <div class="indicator" aria-hidden="true"></div>
+      <canvas id="wheel" width="500" height="500" aria-label="Randomizer wheel" role="img"></canvas>
+    </section>
+  </main>
+
+  <dialog id="winner-modal">
+    <h2>🎉 Winner</h2>
+    <p id="winner-name"></p>
+    <form method="dialog">
+      <button class="btn">OK</button>
+    </form>
+  </dialog>
+
+  <footer class="container foot">
+    <small>All spins happen in your browser — no server needed.</small>
+  </footer>
+
+  <script src="static/wheel.js"></script>
+</body>
+</html>
